@@ -104,7 +104,7 @@ class LinuxEnvironment(private val context: Context) {
     /** Environment variables for the proot process itself (not for the Linux guest). */
     fun prootEnvironment(): Map<String, String> {
         tmpDir.mkdirs()
-        val env = mutableMapOf("PROOT_TMP_DIR" to tmpDir.absolutePath)
+        val env = mutableMapOf("PROOT_TMP_DIR" to tmpDir.absolutePath, "PROOT_NO_SECCOMP" to "1")
         if (prootLoader.exists()) env["PROOT_LOADER"] = prootLoader.absolutePath
         return env
     }
