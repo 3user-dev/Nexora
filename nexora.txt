@@ -1,0 +1,5 @@
+# Nexora: extra Victory switches, one NAME=VALUE per line (passed as --set NAME=VALUE).
+# Lines starting with # are ignored. Put this file next to nexora.exe.
+#
+# i5-7400 has 4 threads: fewer shader-building workers keeps RAM free (my guess, measure it).
+VICTORY_PIPELINE_WORKERS=2

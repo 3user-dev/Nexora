@@ -1,0 +1,15 @@
+[package]
+name = "nexora"
+version = "0.1.0"
+edition = "2021"
+description = "Nexora launcher: finds your game folder and starts it through Victory with settings for mid-range PCs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+
+# Keep this crate standalone even if it is dropped inside another Cargo workspace.
+[workspace]

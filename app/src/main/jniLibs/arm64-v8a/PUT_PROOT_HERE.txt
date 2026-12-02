@@ -1,0 +1,8 @@
+Place these two files in this folder before building if you want Linux to actually start:
+
+  libproot.so          - a self-contained (statically linked) proot build for Android arm64
+  libproot-loader.so   - the matching proot loader (optional if your proot build embeds it)
+
+They must be named exactly like this: Android only allows executing binaries that are
+shipped as native libraries inside the APK. Without them the app still builds and runs,
+but the Home screen will show "Runtime: Missing".

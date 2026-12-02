@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Nexora" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nexora_black</item>
+        <item name="android:statusBarColor">@color/nexora_black</item>
+        <item name="android:navigationBarColor">@color/nexora_black</item>
+        <item name="android:colorAccent">@color/nexora_red</item>
+    </style>
+</resources>
