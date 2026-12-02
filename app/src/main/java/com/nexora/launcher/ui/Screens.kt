@@ -170,7 +170,7 @@ internal fun SetupLogCard(vm: NexoraViewModel) {
         vm.setupError?.let { Text(it, color = NexRed, fontWeight = FontWeight.Bold) }
         if (vm.setupLog.isNotEmpty()) {
             Text(
-                vm.setupLog.lines().takeLast(14).joinToString("\n"),
+                vm.setupLog.lines().takeLast(40).joinToString("\n"),
                 color = NexMuted,
                 fontFamily = FontFamily.Monospace,
                 fontSize = 11.sp,
@@ -296,6 +296,11 @@ fun HomeScreen(vm: NexoraViewModel) {
                     enabled = vm.prootAvailable && !vm.setupRunning,
                     onClick = { vm.prepareDesktop() },
                     icon = { Icon(Icons.Filled.Download, contentDescription = null) },
+                )
+                OutlineRedButton(
+                    text = "Run diagnostics",
+                    enabled = vm.prootAvailable && !vm.setupRunning,
+                    onClick = { vm.runDiagnostics() },
                 )
             }
 

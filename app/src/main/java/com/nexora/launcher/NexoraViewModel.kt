@@ -140,6 +140,12 @@ class NexoraViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Prints technical details about proot into the log card. */
+    fun runDiagnostics() {
+        if (setupRunning || !prootAvailable) return
+        runGuestJob({ env.diagnosticCommand() }) { }
+    }
+
     /** Installs Ubuntu packages (e.g. games). Returns an error text, or null if the job started. */
     fun installPackages(input: String): String? {
         val names = input.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }

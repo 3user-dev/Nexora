@@ -104,9 +104,28 @@ class LinuxEnvironment(private val context: Context) {
     /** Environment variables for the proot process itself (not for the Linux guest). */
     fun prootEnvironment(): Map<String, String> {
         tmpDir.mkdirs()
-        val env = mutableMapOf("PROOT_TMP_DIR" to tmpDir.absolutePath, "PROOT_NO_SECCOMP" to "1")
+        // PROOT_NO_SECCOMP: Android's own seccomp filter conflicts with proot's accelerator
+        // on many devices and makes execve fail with "Function not implemented".
+        val env = mutableMapOf(
+            "PROOT_TMP_DIR" to tmpDir.absolutePath,
+            "PROOT_NO_SECCOMP" to "1",
+        )
         if (prootLoader.exists()) env["PROOT_LOADER"] = prootLoader.absolutePath
         return env
+    }
+
+    /** Shell script that prints what is needed to find out why proot does not start. */
+    fun diagnosticCommand(): List<String> {
+        val proot = prootBinary.absolutePath
+        val script = buildString {
+            append("echo '== device =='; getprop ro.product.model; getprop ro.build.version.release; uname -a; ")
+            append("echo; echo '== native libs =='; ls -la '$nativeDir'; ")
+            append("echo; echo '== loader env =='; echo \"PROOT_LOADER=\$PROOT_LOADER\"; ")
+            append("echo; echo '== proot --version =='; '$proot' --version 2>&1 | head -4; ")
+            append("echo; echo '== run /usr/bin/env (verbose) =='; ")
+            append("'$proot' -v 4 -0 -r '${rootfsDir.absolutePath}' /usr/bin/env echo hello 2>&1 | tail -30")
+        }
+        return listOf("/system/bin/sh", "-c", script)
     }
 
     /** Copies the desktop-setup script into the container and returns the command that runs it. */
